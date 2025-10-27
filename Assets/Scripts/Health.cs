@@ -10,8 +10,10 @@ public class Health : MonoBehaviour
     public bool IsAlive { get; private set; }
     public float Fill01 => MaxHp == 0 ? 0f : (float)CurrentHp / MaxHp;
     public enum MaxHpSource { Permanent, Temporary }
+    [SerializeField] private PooledObject pooledObject;
     void Awake()
     {
+        pooledObject = GetComponent<PooledObject>();
         BonusMaxHp = 0;
     }
     void OnEnable()
@@ -89,7 +91,6 @@ public class Health : MonoBehaviour
             return;
         }
         IsAlive = false;
-        gameObject.SetActive(false);
-
+        pooledObject.ReturnToPool();
     }
 }

@@ -10,12 +10,15 @@ public class EnemyMovement : MonoBehaviour
 
     void Awake()
     {
-        if (playerTransform == null) gameObject.SetActive(false);
         rb = GetComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
         rb.freezeRotation = true;
         rb.collisionDetectionMode = CollisionDetectionMode2D.Discrete;
         GetComponent<Collider2D>().isTrigger = false;
+    }
+    public void SetTarget(Transform target)
+    {
+        playerTransform = target;
     }
 
     Vector2 CalculateDelta(Vector2 oldPosition)
@@ -33,6 +36,12 @@ public class EnemyMovement : MonoBehaviour
         // if (backOffDistance * backOffDistance <= sqrDist && sqrDist <= (backOffDistance * backOffDistance) + stopDistance * stopDistance) return Vector2.zero;
         // else if (sqrDist >= (backOffDistance * backOffDistance) + 0.05) return newPosition;
         // else return -newPosition;
+    }
+
+    void OnDisable()
+    {
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0;
     }
 
     void FixedUpdate()
